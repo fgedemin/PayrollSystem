@@ -1,14 +1,16 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using PayrollSystem.Logic.Configuration;
 using PayrollSystem.Logic.Domain.Employees;
+using PayrollSystem.Logic.Extensions;
 
 namespace PayrollSystem.Logic.Contexts.Configurations
 {
-    internal sealed class EmployeeEntityTypeConfiguration : IEntityTypeConfiguration<Employee>
+    internal sealed class EmployeeEntityTypeConfiguration(PayrollDatabaseProvider provider) : IEntityTypeConfiguration<Employee>
     {
         public void Configure(EntityTypeBuilder<Employee> builder)
         {
-            builder.ToTable("Employees"/*); /*/, b => b.ExcludeFromMigrations());//*/
+            builder.ToTable("Employees");
 
             builder.Property(e => e.ID)
                 .HasColumnName("EmployeeID");
@@ -34,7 +36,7 @@ namespace PayrollSystem.Logic.Contexts.Configurations
 
                 pi.Property(p => p.BirthDate)
                 .HasColumnName("BirthDate")
-                .HasColumnType("date")
+                .MapToDate(provider)
                 .IsRequired();
             });
 
@@ -45,12 +47,12 @@ namespace PayrollSystem.Logic.Contexts.Configurations
             {
                 ed.Property(p => p.Start)
                 .HasColumnName("EmploymentStartDate")
-                .HasColumnType("date")
+                .MapToDate(provider)
                 .IsRequired();
 
                 ed.Property(p => p.End)
                 .HasColumnName("EmploymentEndDate")
-                .HasColumnType("date")
+                .MapToDate(provider)
                 .IsRequired(false);
 
                 ed.Ignore(p => p.Days);

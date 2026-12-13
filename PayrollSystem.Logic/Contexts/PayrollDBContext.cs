@@ -1,5 +1,7 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
+using PayrollSystem.Logic.Configuration;
+using PayrollSystem.Logic.Contexts.Configurations;
 using PayrollSystem.Logic.Domain.Employees;
 using PayrollSystem.Logic.Domain.PayrollEntries;
 using PayrollSystem.Logic.Domain.Positions;
@@ -10,11 +12,12 @@ using System.Reflection;
 
 namespace PayrollSystem.Logic.Contexts
 {
-    public partial class PayrollDBContext : DbContext
+    public abstract partial class PayrollDBContext : DbContext
     {
 #if DEBUG
         public static readonly ILoggerFactory DebugLoggerFactory = LoggerFactory.Create(builder => { builder.AddConsole(); });
 #endif
+        private readonly PayrollDatabaseProvider provider;
 
         internal DbSet<Employee> Employees { get; set; }
         internal DbSet<Position> Positions { get; set; }
@@ -22,17 +25,16 @@ namespace PayrollSystem.Logic.Contexts
         internal DbSet<SalaryAdjustmentDetail> SalaryAdjustmentDetails { get; set; }
         internal DbSet<SalaryAdjustment> SalaryAdjustments { get; set; }
 
-        public PayrollDBContext(DbContextOptions<PayrollDBContext> options) : base(options)
-        {
+        protected virtual string SalaryAdjustmentCodeCollation => null;
+        protected virtual string PositionNameCollation => null;
 
+        protected PayrollDBContext(DbContextOptions options, PayrollDatabaseProvider provider) : base(options)
+        {
+            this.provider = provider;
         }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
         {
-            if (!optionsBuilder.IsConfigured)
-            {
-                optionsBuilder.UseSqlServer("Server=localhost;Database=PayrollDB;Trusted_Connection=True;");
-            }
 #if DEBUG
             optionsBuilder.UseLoggerFactory(DebugLoggerFactory);
             optionsBuilder.EnableSensitiveDataLogging(true);
@@ -42,7 +44,25 @@ namespace PayrollSystem.Logic.Contexts
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
+            modelBuilder.ApplyConfiguration(new EmployeeEntityTypeConfiguration(provider));
+            modelBuilder.ApplyConfiguration(new PayrollEntryEntityTypeConfiguration(provider));
+            modelBuilder.ApplyConfiguration(new PositionEntityTypeConfiguration(provider));
+            modelBuilder.ApplyConfiguration(new SalaryAdjustmentEntityTypeConfiguration());
+            modelBuilder.ApplyConfiguration(new SalaryAdjustmentDetailEntityTypeConfiguration(provider));
+
+            if (string.IsNullOrEmpty(SalaryAdjustmentCodeCollation) is false)
+            {
+                modelBuilder.Entity<SalaryAdjustment>()
+                    .Property(e => e.Code)
+                    .UseCollation(SalaryAdjustmentCodeCollation);
+            }
+
+            if (string.IsNullOrEmpty(PositionNameCollation) is false)
+            {
+                modelBuilder.Entity<Position>()
+                    .Property(e => e.Name)
+                    .UseCollation(PositionNameCollation);
+            }
 
             OnModelCreatingPartial(modelBuilder);
         }

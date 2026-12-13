@@ -1,30 +1,32 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using PayrollSystem.Logic.Configuration;
 using PayrollSystem.Logic.Domain.SalaryAdjustmentDetails;
+using PayrollSystem.Logic.Extensions;
 namespace PayrollSystem.Logic.Contexts.Configurations
 {
-    internal sealed class SalaryAdjustmentDetailEntityTypeConfiguration : IEntityTypeConfiguration<SalaryAdjustmentDetail>
+    internal sealed class SalaryAdjustmentDetailEntityTypeConfiguration(PayrollDatabaseProvider provider) : IEntityTypeConfiguration<SalaryAdjustmentDetail>
     {
         public void Configure(EntityTypeBuilder<SalaryAdjustmentDetail> builder)
         {
-            builder.ToTable("SalaryAdjustmentDetails"/*); /*/, b => b.ExcludeFromMigrations());//*/
+            builder.ToTable("SalaryAdjustmentDetails");
 
             builder.Property(e => e.ID)
                 .HasColumnName("SalaryAdjustmentDetailID");
 
-            builder.HasIndex(new[] { "PayrollEntryID", "SalaryAdjustmentID" }, "IX_SalaryAdjustmentDetails")
+            builder.HasIndex([ "PayrollEntryID", "SalaryAdjustmentID" ], "IX_SalaryAdjustmentDetails")
                 .IsUnique();
 
             builder.OwnsOne(e => e.Percentage, pcg =>
             {
                 pcg.Property(p => p.Ratio)
                     .HasColumnName("Ratio")
-                    .HasColumnType("float")
+                    .MapToFloat(provider)
                     .IsRequired();
 
                 pcg.Property(p => p.Value)
                 .HasColumnName("Value")
-                .HasColumnType("decimal(14, 4)")
+                .MapToDecimal(provider)
                 .IsRequired();
             });
 

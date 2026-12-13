@@ -3,17 +3,17 @@
   <Class Name="PayrollSystem.Logic.Contexts.PayrollDBContext">
     <Position X="51" Y="3.25" Width="4.5" />
     <TypeIdentifier>
-      <HashCode>AAAAACAACRAQAAAgAAAAAAAAGAAAAACAAAAAAAAAAAA=</HashCode>
-      <FileName>Contexts\PayrollDBContext.cs</FileName>
+      <HashCode>AAAAACUACRAQAAAgAAAAAAgAGAAAAACAAAAAAAAAAAA=</HashCode>
+      <FileName>Contexts\PayrollDbContext.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.Base.AndSpecification&lt;T&gt;">
-    <Position X="19" Y="10.75" Width="6" />
+    <Position X="36.5" Y="4.5" Width="6" />
     <InheritanceLine Type="PayrollSystem.Logic.Specifications.Base.Specification&lt;T&gt;" FixedFromPoint="true" FixedToPoint="true">
       <Path>
-        <Point X="25.188" Y="12.5" />
-        <Point X="25.188" Y="11.375" />
-        <Point X="25" Y="11.375" />
+        <Point X="42.688" Y="6.25" />
+        <Point X="42.688" Y="5.125" />
+        <Point X="42.5" Y="5.125" />
       </Path>
     </InheritanceLine>
     <TypeIdentifier>
@@ -22,12 +22,12 @@
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.Base.OrSpecification&lt;T&gt;">
-    <Position X="19" Y="9" Width="6" />
+    <Position X="36.5" Y="2.75" Width="6" />
     <InheritanceLine Type="PayrollSystem.Logic.Specifications.Base.Specification&lt;T&gt;" FixedFromPoint="true" FixedToPoint="true">
       <Path>
-        <Point X="25.188" Y="12.5" />
-        <Point X="25.188" Y="10.062" />
-        <Point X="25" Y="10.062" />
+        <Point X="42.688" Y="6.25" />
+        <Point X="42.688" Y="3.812" />
+        <Point X="42.5" Y="3.812" />
       </Path>
     </InheritanceLine>
     <TypeIdentifier>
@@ -36,77 +36,77 @@
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.Base.Specification&lt;T&gt;">
-    <Position X="19" Y="12.5" Width="6.75" />
+    <Position X="36.5" Y="6.25" Width="6.75" />
     <TypeIdentifier>
       <HashCode>IAAAAAAgAAAAAAAAAAAAAAAAAAAAAAhgIAAAAAAAAAA=</HashCode>
       <FileName>Specifications\Base\Specification.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.EmployeeActiveSpec">
-    <Position X="19.5" Y="20" Width="2.5" />
+    <Position X="37" Y="13.75" Width="2.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Specifications\EmployeeActiveSpec.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.EmployeeIDSpec">
-    <Position X="20" Y="21.5" Width="2" />
+    <Position X="37.5" Y="15.25" Width="2" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Specifications\EmployeeIDSpec.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.EmployeeNameSpec">
-    <Position X="22.75" Y="18.5" Width="2.5" />
+    <Position X="40.25" Y="12.25" Width="2.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Specifications\EmployeeNameSpec.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.EmployeePositionIDSpec">
-    <Position X="19.5" Y="18.5" Width="2.5" />
+    <Position X="37" Y="12.25" Width="2.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Specifications\EmployeePositionIDSpec.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.PositionExistSpec">
-    <Position X="22.75" Y="17" Width="2.75" />
+    <Position X="40.25" Y="10.75" Width="2.75" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Specifications\PositionExistSpec.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.PositionIDSpec">
-    <Position X="22.75" Y="21.5" Width="1.75" />
+    <Position X="40.25" Y="15.25" Width="1.75" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Specifications\PositionIDSpec.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.PositionNameSpec">
-    <Position X="22.75" Y="20" Width="2.5" />
+    <Position X="40.25" Y="13.75" Width="2.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Specifications\PositionNameSpec.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.SalaryAdjustmentCodeSpec">
-    <Position X="22.75" Y="15.25" Width="3" />
+    <Position X="40.25" Y="9" Width="3" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Specifications\SalaryAdjustmentCodeSpec.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.SalaryAdjustmentExistSpec">
-    <Position X="18.75" Y="15.25" Width="3.25" />
+    <Position X="36.25" Y="9" Width="3.25" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Specifications\SalaryAdjustmentExistSpec.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Specifications.SalaryAdjustmentIDSpec">
-    <Position X="19.5" Y="17" Width="2.5" />
+    <Position X="37" Y="10.75" Width="2.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Specifications\SalaryAdjustmentIDSpec.cs</FileName>
@@ -127,16 +127,16 @@
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Domain.Employees.Employee">
-    <Position X="42.25" Y="35.25" Width="7.25" />
+    <Position X="70.75" Y="4.25" Width="7.25" />
     <InheritanceLine Type="PayrollSystem.Logic.Common.Entity" FixedFromPoint="true" FixedToPoint="true">
       <Path>
-        <Point X="58.5" Y="36.938" />
-        <Point X="58.26" Y="36.938" />
-        <Point X="58.26" Y="38.581" />
-        <Point X="49.74" Y="38.581" />
-        <Point X="49.74" Y="38.933" />
-        <Point X="48.875" Y="38.933" />
-        <Point X="48.875" Y="38.858" />
+        <Point X="87" Y="5.938" />
+        <Point X="86.55" Y="5.938" />
+        <Point X="86.55" Y="7.581" />
+        <Point X="78.075" Y="7.581" />
+        <Point X="78.075" Y="7.933" />
+        <Point X="77.375" Y="7.933" />
+        <Point X="77.375" Y="7.858" />
       </Path>
     </InheritanceLine>
     <TypeIdentifier>
@@ -145,7 +145,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Domain.Employees.EmployeeManager" BaseTypeListCollapsed="true">
-    <Position X="80" Y="15.25" Width="10.5" />
+    <Position X="79.5" Y="16.75" Width="10.5" />
     <TypeIdentifier>
       <HashCode>gAAAAAAAAAIJgACAAAAgAEAAAAAAAAAIACAAAAAAAAA=</HashCode>
       <FileName>Domain\Employees\EmployeeManager.cs</FileName>
@@ -153,11 +153,11 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="PayrollSystem.Logic.Domain.Employees.PersonalInformation">
-    <Position X="20.5" Y="34.75" Width="6.25" />
+    <Position X="44.75" Y="15" Width="6.25" />
     <InheritanceLine Type="PayrollSystem.Logic.Common.Value&lt;T&gt;" FixedToPoint="true">
       <Path>
-        <Point X="23.75" Y="34.123" />
-        <Point X="23.75" Y="34.75" />
+        <Point X="48" Y="14.373" />
+        <Point X="48" Y="15" />
       </Path>
     </InheritanceLine>
     <TypeIdentifier>
@@ -180,16 +180,16 @@
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Domain.PayrollEntries.PayrollEntry">
-    <Position X="41.5" Y="39" Width="8" />
+    <Position X="70" Y="8" Width="8" />
     <InheritanceLine Type="PayrollSystem.Logic.Common.Entity" ManuallyRouted="true" FixedFromPoint="true" FixedToPoint="true">
       <Path>
-        <Point X="58.5" Y="36.938" />
-        <Point X="58.26" Y="36.938" />
-        <Point X="58.26" Y="38.351" />
-        <Point X="49.74" Y="38.351" />
-        <Point X="49.74" Y="39.098" />
-        <Point X="48.875" Y="39.098" />
-        <Point X="48.875" Y="39" />
+        <Point X="87" Y="5.938" />
+        <Point X="86.55" Y="5.938" />
+        <Point X="86.55" Y="7.581" />
+        <Point X="78.075" Y="7.581" />
+        <Point X="78.075" Y="7.933" />
+        <Point X="77.375" Y="7.933" />
+        <Point X="77.375" Y="8" />
       </Path>
     </InheritanceLine>
     <TypeIdentifier>
@@ -198,7 +198,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Domain.PayrollEntries.PayrollManager" BaseTypeListCollapsed="true">
-    <Position X="72" Y="15.25" Width="7.75" />
+    <Position X="71.5" Y="16.75" Width="7.75" />
     <TypeIdentifier>
       <HashCode>ABQAAAAEAAQIAAAgABAgAAAAAAAAAQAAACAAAAAAAAA=</HashCode>
       <FileName>Domain\PayrollEntries\PayrollManager.cs</FileName>
@@ -220,13 +220,13 @@
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Domain.Positions.Position">
-    <Position X="58.5" Y="38.75" Width="4" />
+    <Position X="87" Y="10.25" Width="4" />
     <InheritanceLine Type="PayrollSystem.Logic.Common.Entity" ManuallyRouted="true">
       <Path>
-        <Point X="60" Y="38.074" />
-        <Point X="60" Y="38.478" />
-        <Point X="60.5" Y="38.478" />
-        <Point X="60.5" Y="38.75" />
+        <Point X="88.5" Y="7.074" />
+        <Point X="88.5" Y="7.478" />
+        <Point X="89" Y="7.478" />
+        <Point X="89" Y="10.25" />
       </Path>
     </InheritanceLine>
     <TypeIdentifier>
@@ -235,7 +235,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Application.PositionManager" BaseTypeListCollapsed="true">
-    <Position X="59" Y="15.25" Width="5.75" />
+    <Position X="58.5" Y="16.75" Width="5.75" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAACAIgiQAAAAggAAAAAAgAAAAAAAAAAEAAAA=</HashCode>
       <FileName>Domain\Positions\PositionManager.cs</FileName>
@@ -257,21 +257,19 @@
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Domain.SalaryAdjustmentDetails.Percentage">
-    <Position X="28" Y="31.5" Width="3.5" />
+    <Position X="52.25" Y="11.75" Width="3.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAIAAAAAAAAAAAACAAAAAgAAAAAAA=</HashCode>
       <FileName>Domain\SalaryAdjustmentDetails\Percentage.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Domain.SalaryAdjustmentDetails.SalaryAdjustmentDetail">
-    <Position X="51" Y="38.75" Width="7" />
+    <Position X="79.5" Y="7.75" Width="7" />
     <InheritanceLine Type="PayrollSystem.Logic.Common.Entity" ManuallyRouted="true" FixedFromPoint="true" FixedToPoint="true">
       <Path>
-        <Point X="60" Y="38.074" />
-        <Point X="60" Y="38.466" />
-        <Point X="58.26" Y="38.466" />
-        <Point X="58.26" Y="40.438" />
-        <Point X="58" Y="40.438" />
+        <Point X="88.5" Y="7.074" />
+        <Point X="88.5" Y="9.438" />
+        <Point X="86.5" Y="9.438" />
       </Path>
     </InheritanceLine>
     <TypeIdentifier>
@@ -280,11 +278,11 @@
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Domain.SalaryAdjustments.SalaryAdjustment">
-    <Position X="52.5" Y="35.5" Width="5.5" />
+    <Position X="81" Y="4.5" Width="5.5" />
     <InheritanceLine Type="PayrollSystem.Logic.Common.Entity" FixedFromPoint="true" FixedToPoint="true">
       <Path>
-        <Point X="58.5" Y="36.938" />
-        <Point X="58" Y="36.938" />
+        <Point X="87" Y="5.938" />
+        <Point X="86.5" Y="5.938" />
       </Path>
     </InheritanceLine>
     <TypeIdentifier>
@@ -293,7 +291,7 @@
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Domain.SalaryAdjustments.SalaryAdjustmentManager" BaseTypeListCollapsed="true">
-    <Position X="65.25" Y="15.25" Width="6.25" />
+    <Position X="64.75" Y="16.75" Width="6.25" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAIAgAAAEAkAAAAAAAAAAAQAAAAQAEAAAA=</HashCode>
       <FileName>Domain\SalaryAdjustments\SalaryAdjustmentManager.cs</FileName>
@@ -301,28 +299,28 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Class Name="PayrollSystem.Logic.Domain.EntityFactory">
-    <Position X="51" Y="7" Width="7" />
+    <Position X="51" Y="7.75" Width="7" />
     <TypeIdentifier>
       <HashCode>AAAEAABIAAAQAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Domain\EntityFactory.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Extensions.GuardExtensions">
-    <Position X="66" Y="12.5" Width="9.5" />
+    <Position X="59.25" Y="14" Width="9.5" />
     <TypeIdentifier>
       <HashCode>AQAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAA=</HashCode>
       <FileName>Extensions\GuardExtensions.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Exceptions.EntityAlreadyExistsException">
-    <Position X="72" Y="11" Width="3.5" />
+    <Position X="65.25" Y="12.5" Width="3.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Exceptions\EntityAlreadyExistsException.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Exceptions.EntityNotFoundException">
-    <Position X="70.5" Y="9.5" Width="5" />
+    <Position X="63.75" Y="11" Width="5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Exceptions\EntityNotFoundException.cs</FileName>
@@ -336,28 +334,28 @@
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Common.DateRange">
-    <Position X="27.25" Y="34.75" Width="4.25" />
+    <Position X="51.5" Y="15" Width="4.25" />
     <TypeIdentifier>
       <HashCode>AAIAAAAAACABAAAAIAAAAAAQAAAAAAACQAAAgAAAAAA=</HashCode>
       <FileName>Common\DateRange.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Common.Entity">
-    <Position X="58.5" Y="35.75" Width="3" />
+    <Position X="87" Y="4.75" Width="3" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAgAAAgAAAAAAAAAAAAIAAAAAAAAAAAiA=</HashCode>
       <FileName>Common\Entity.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.Common.Value&lt;T&gt;">
-    <Position X="22" Y="32.25" Width="3.5" />
+    <Position X="46.25" Y="12.5" Width="3.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAoAAAAAAAAAAAAIAAAAAAAAAAAiA=</HashCode>
       <FileName>Common\Value.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="PayrollSystem.Logic.DependencyInjection">
-    <Position X="66" Y="11.25" Width="5.75" />
+    <Position X="59.25" Y="12.75" Width="5.75" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>DependencyInjection.cs</FileName>
@@ -404,28 +402,28 @@
     <Lollipop Position="0.2" Collapsed="true" />
   </Class>
   <Interface Name="PayrollSystem.Logic.Contracts.IEmployeeManager">
-    <Position X="80" Y="18.75" Width="10.25" />
+    <Position X="79.5" Y="20.25" Width="10.25" />
     <TypeIdentifier>
       <HashCode>gAAAAAAAAAIAgACAAAAAAEAAAAAAAAAIAAAAAAAAAAA=</HashCode>
       <FileName>Contracts\IEmployeeManager.cs</FileName>
     </TypeIdentifier>
   </Interface>
   <Interface Name="PayrollSystem.Logic.Contracts.IPayrollManager">
-    <Position X="72" Y="18.75" Width="7.75" />
+    <Position X="71.5" Y="20.25" Width="7.75" />
     <TypeIdentifier>
       <HashCode>ABQAAAAAAAQAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAA=</HashCode>
       <FileName>Contracts\IPayrollManager.cs</FileName>
     </TypeIdentifier>
   </Interface>
   <Interface Name="PayrollSystem.Logic.Contracts.IPositionManager">
-    <Position X="59" Y="18.75" Width="4.75" />
+    <Position X="58.5" Y="20.25" Width="4.75" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAACAAgiQAAAAAgAAAAAAgAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Contracts\IPositionManager.cs</FileName>
     </TypeIdentifier>
   </Interface>
   <Interface Name="PayrollSystem.Logic.Contracts.ISalaryAdjustmentManager">
-    <Position X="65.25" Y="18.5" Width="5.25" />
+    <Position X="64.75" Y="20" Width="5.25" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAgAAAEAEAAAAAAAAAAAQAAAAQAEAAAA=</HashCode>
       <FileName>Contracts\ISalaryAdjustmentManager.cs</FileName>

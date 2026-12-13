@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 using PayrollSystem.Logic.Contexts;
+using PayrollSystem.Logic.Contexts.Providers;
 
 namespace PayrollSystem.Logic.Contexts.Migrations
 {
