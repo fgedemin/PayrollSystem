@@ -78,7 +78,6 @@ namespace PayrollSystem.Logic.Application
             var result = context
                 .Positions
                 .Include(e => e.Employees.Where(e => e.EmploymentDate.End == null || e.EmploymentDate.End.Value >= DateTime.Now))
-                .ThenInclude(e => e.Position)
                 .ToList();
 
             return mapper.Map<List<Position>, List<PositionMiniDTO>>(result);

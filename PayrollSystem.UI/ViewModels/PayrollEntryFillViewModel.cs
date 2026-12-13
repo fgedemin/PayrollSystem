@@ -1,10 +1,9 @@
 ﻿using AutoMapper;
-using Microsoft.Toolkit.Mvvm.ComponentModel;
-using Microsoft.Toolkit.Mvvm.Input;
-using Microsoft.Toolkit.Mvvm.Messaging;
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using PayrollSystem.Logic.Contracts;
 using PayrollSystem.Logic.Domain.Employees.DTOs;
-using PayrollSystem.Logic.Domain.PayrollEntries;
 using PayrollSystem.Logic.Domain.PayrollEntries.DTOs;
 using PayrollSystem.Logic.Domain.SalaryAdjustmentDetails.DTOs;
 using PayrollSystem.UI.Contracts.Services;
@@ -14,14 +13,10 @@ using PayrollSystem.UI.Messages;
 using PayrollSystem.UI.Validations;
 using PayrollSystem.UI.ViewModels.Entities;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Input;
 
 namespace PayrollSystem.UI.ViewModels
 {

@@ -1,8 +1,10 @@
 ﻿using AutoMapper;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging.Abstractions;
 using PayrollSystem.Logic.Application;
 using PayrollSystem.Logic.Contexts;
+using PayrollSystem.Logic.Contexts.Providers;
 using PayrollSystem.Logic.Contracts;
 using PayrollSystem.Logic.Domain.Employees;
 using PayrollSystem.Logic.Domain.PayrollEntries;
@@ -32,18 +34,32 @@ namespace PayrollSystem.Logic
         //    return container;
         //}
 
-        public static IServiceCollection AddDependency(this IServiceCollection services, string connectionString)
+        public static IServiceCollection AddDependency(this IServiceCollection services, Configuration.PayrollDatabaseProvider provider, string connectionString)
         {
-            var config = new MapperConfiguration(cfg => cfg.AddProfile(new AutoMapperProfile()));
+            switch (provider)
+            {
+                case Configuration.PayrollDatabaseProvider.SQLite:
+                    services.AddDbContextFactory<SqlitePayrollDbContext>(o => o.UseSqlite(connectionString), ServiceLifetime.Singleton);
+                    services.AddSingleton<IDbContextFactory<PayrollDBContext>, PayrollDbContextFactory<SqlitePayrollDbContext>>();
+                    break;
+
+                case Configuration.PayrollDatabaseProvider.MSSQL:
+                    services.AddDbContextFactory<SqlServerPayrollDbContext>(o => o.UseSqlServer(connectionString), ServiceLifetime.Singleton);
+                    services.AddSingleton<IDbContextFactory<PayrollDBContext>, PayrollDbContextFactory<SqlServerPayrollDbContext>>();
+                    break;
+
+                default:
+                    throw new NotImplementedException($"Unsupported database provider: '{provider}'.");
+            }
+
+            var config = new MapperConfiguration(cfg => cfg.AddProfile(new AutoMapperProfile()), NullLoggerFactory.Instance);
 
             services.AddSingleton(config.CreateMapper());
-            services.AddDbContextFactory<PayrollDBContext>(o => o.UseSqlServer(connectionString), ServiceLifetime.Scoped);
-            services.AddDbContext<PayrollDBContext>(o => o.UseSqlServer(connectionString), ServiceLifetime.Scoped);
 
-            services.AddScoped<IEmployeeManager, EmployeeManager>();
-            services.AddScoped<IPositionManager, PositionManager>();
-            services.AddScoped<ISalaryAdjustmentManager, SalaryAdjustmentManager>();
-            services.AddScoped<IPayrollManager, PayrollManager>();
+            services.AddSingleton<IEmployeeManager, EmployeeManager>();
+            services.AddSingleton<IPositionManager, PositionManager>();
+            services.AddSingleton<ISalaryAdjustmentManager, SalaryAdjustmentManager>();
+            services.AddSingleton<IPayrollManager, PayrollManager>();
             return services;
         }
     }

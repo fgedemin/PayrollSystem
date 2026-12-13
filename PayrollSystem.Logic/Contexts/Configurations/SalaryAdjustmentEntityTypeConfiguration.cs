@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using PayrollSystem.Logic.Configuration;
 using PayrollSystem.Logic.Domain.SalaryAdjustments;
 
 namespace PayrollSystem.Logic.Contexts.Configurations
@@ -8,7 +9,7 @@ namespace PayrollSystem.Logic.Contexts.Configurations
     {
         public void Configure(EntityTypeBuilder<SalaryAdjustment> builder)
         {
-            builder.ToTable("SalaryAdjustments"/*); /*/, b => b.ExcludeFromMigrations());//*/
+            builder.ToTable("SalaryAdjustments");
 
             builder.HasIndex(x => x.Code, "IX_SalaryAdjustments")
                 .IsUnique();
@@ -19,8 +20,7 @@ namespace PayrollSystem.Logic.Contexts.Configurations
             builder.Property(e => e.Code)
                 .HasColumnName("Code")
                 .IsRequired()
-                .HasMaxLength(16)
-                .UseCollation("SQL_Latin1_General_CP1_CS_AS");
+                .HasMaxLength(16);
 
             builder.Property(e => e.Description)
                 .HasColumnName("Description")

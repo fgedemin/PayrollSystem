@@ -1,8 +1,12 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
+using Microsoft.Extensions.Options;
 using PayrollSystem.Logic;
 using PayrollSystem.Logic.Application;
+using PayrollSystem.Logic.Configuration;
+using PayrollSystem.Logic.Contexts;
 using PayrollSystem.Logic.Contracts;
 using PayrollSystem.Logic.Domain.Employees;
 using PayrollSystem.Logic.Domain.PayrollEntries;
@@ -12,6 +16,7 @@ using PayrollSystem.UI.Contracts.Views;
 using PayrollSystem.UI.Services;
 using PayrollSystem.UI.ViewModels;
 using PayrollSystem.UI.Views;
+using System;
 using System.Globalization;
 using System.IO;
 using System.Reflection;
@@ -40,15 +45,23 @@ namespace PayrollSystem.UI
 
         private async void OnStartup(object sender, StartupEventArgs e)
         {
-            var appLocation = Path.GetDirectoryName(Assembly.GetEntryAssembly().Location);
-
             host = Host.CreateDefaultBuilder(e.Args)
                 .ConfigureAppConfiguration(c =>
                 {
-                    c.SetBasePath(appLocation);
+                    c.SetBasePath(AppContext.BaseDirectory);
                 })
                 .ConfigureServices(ConfigureServices)
                 .Build();
+
+            var dbOptions = host.Services.GetRequiredService<IOptions<PayrollDatabaseOptions>>().Value;
+
+            if (dbOptions.AutoMigrate)
+            {
+                using var scope = host.Services.CreateScope();
+                using var db = scope.ServiceProvider.GetRequiredService<IDbContextFactory<PayrollDBContext>>().CreateDbContext();
+
+                db.Database.Migrate();
+            }
 
             await host.StartAsync();
         }
@@ -67,7 +80,13 @@ namespace PayrollSystem.UI
             services.AddSingleton<INavigationService, NavigationService>();
             services.AddSingleton<IPageService, PageService>();
 
-            services.AddDependency(@"Data Source = localhost; Initial Catalog = PayrollDB; Integrated Security = True;");
+            var section = context.Configuration.GetSection(PayrollDatabaseOptions.SectionName);
+            services.Configure<PayrollDatabaseOptions>(section);
+
+            var dbOptions = section.Get<PayrollDatabaseOptions>() ?? new PayrollDatabaseOptions();
+            var connString = context.Configuration.GetConnectionString(dbOptions.Provider.ToString()) ?? throw new InvalidOperationException($"Missing connection string for '{dbOptions.Provider}'.");
+            
+            services.AddDependency(dbOptions.Provider, connString);
 
             services.AddTransient<IShellWindow, ShellWindow>();
             services.AddTransient<ShellViewModel>();

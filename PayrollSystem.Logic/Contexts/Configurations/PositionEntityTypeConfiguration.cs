@@ -1,14 +1,16 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using PayrollSystem.Logic.Configuration;
 using PayrollSystem.Logic.Domain.Positions;
+using PayrollSystem.Logic.Extensions;
 
 namespace PayrollSystem.Logic.Contexts.Configurations
 {
-    internal sealed class PositionEntityTypeConfiguration : IEntityTypeConfiguration<Position>
+    internal sealed class PositionEntityTypeConfiguration(PayrollDatabaseProvider provider) : IEntityTypeConfiguration<Position>
     {
         public void Configure(EntityTypeBuilder<Position> builder)
         {
-            builder.ToTable("Positions"/*); /*/, b => b.ExcludeFromMigrations());//*/
+            builder.ToTable("Positions");
 
             builder.HasIndex(e => e.Name, "IX_Positions")
                 .IsUnique();
@@ -23,7 +25,7 @@ namespace PayrollSystem.Logic.Contexts.Configurations
 
             builder.Property(e => e.RatePerHour)
                 .HasColumnName("RatePerHour")
-                .HasColumnType("decimal(14, 4)")
+                .MapToDecimal(provider)
                 .IsRequired();
         }
     }
