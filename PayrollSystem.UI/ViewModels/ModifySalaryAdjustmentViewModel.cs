@@ -1,5 +1,5 @@
-﻿using Microsoft.Toolkit.Mvvm.ComponentModel;
-using Microsoft.Toolkit.Mvvm.Input;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using PayrollSystem.Logic.Contracts;
 using PayrollSystem.Logic.Domain.SalaryAdjustmentDetails.DTOs;
 using PayrollSystem.UI.Contracts.Services;
@@ -8,10 +8,7 @@ using PayrollSystem.UI.Contracts.Views;
 using PayrollSystem.UI.Helpers;
 using PayrollSystem.UI.Validations;
 using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;

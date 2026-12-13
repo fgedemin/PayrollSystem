@@ -1,38 +1,40 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using PayrollSystem.Logic.Configuration;
 using PayrollSystem.Logic.Domain.PayrollEntries;
+using PayrollSystem.Logic.Extensions;
 
 namespace PayrollSystem.Logic.Contexts.Configurations
 {
-    internal sealed class PayrollEntryEntityTypeConfiguration : IEntityTypeConfiguration<PayrollEntry>
+    internal sealed class PayrollEntryEntityTypeConfiguration(PayrollDatabaseProvider provider) : IEntityTypeConfiguration<PayrollEntry>
     {
         public void Configure(EntityTypeBuilder<PayrollEntry> builder)
         {
-            builder.ToTable("PayrollEntries"/*); /*/, b => b.ExcludeFromMigrations());//*/
+            builder.ToTable("PayrollEntries");
 
             builder.Property(e => e.ID)
                 .HasColumnName("PayrollEntryID");
 
             builder.Property(e => e.HoursWorked)
                 .HasColumnName("HoursWorked")
-                .HasColumnType("float")
+                .MapToFloat(provider)
                 .IsRequired();
 
             builder.Property(e => e.HoursOvertime)
                 .HasColumnName("HoursOvertime")
-                .HasColumnType("float")
+                .MapToFloat(provider)
                 .IsRequired();
 
             builder.OwnsOne(e => e.Date, d =>
             {
                 d.Property(p => p.Start)
                 .HasColumnName("StartDate")
-                .HasColumnType("date")
+                .MapToDate(provider)
                 .IsRequired();
 
                 d.Property(p => p.End)
                 .HasColumnName("EndDate")
-                .HasColumnType("date")
+                .MapToDate(provider)
                 .IsRequired();
             });
 

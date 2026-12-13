@@ -1,5 +1,5 @@
-﻿using Microsoft.Toolkit.Mvvm.ComponentModel;
-using Microsoft.Toolkit.Mvvm.Input;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using PayrollSystem.Logic.Contracts;
 using PayrollSystem.Logic.Domain.Employees.DTOs;
 using PayrollSystem.Logic.Domain.PayrollEntries.DTOs;
